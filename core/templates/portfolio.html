@@ -186,77 +186,6 @@ nav a:hover::after, nav a.active::after {
   margin-bottom: 20px;
 }
 
-/* Timeline */
-.timeline {
-  position: relative;
-  margin: 40px 0;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 30px;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, #2c2c2c, #d4c4b0);
-}
-
-.timeline-item {
-  position: relative;
-  margin-bottom: 40px;
-  padding-left: 80px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.timeline-item:hover {
-  transform: translateX(10px);
-}
-
-.timeline-marker {
-  position: absolute;
-  left: 18px;
-  top: 5px;
-  width: 24px;
-  height: 24px;
-  background-color: #2c2c2c;
-  border-radius: 50%;
-  border: 4px solid #f5f0eb;
-  transition: all 0.3s ease;
-}
-
-.timeline-item:hover .timeline-marker {
-  background-color: #666;
-  transform: scale(1.2);
-}
-
-.timeline-date {
-  font-size: 0.9rem;
-  color: #999;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.timeline-title {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #2c2c2c;
-  margin-bottom: 8px;
-}
-
-.timeline-company {
-  font-size: 1rem;
-  color: #666;
-  font-weight: 500;
-  margin-bottom: 10px;
-}
-
-.timeline-description {
-  color: #666;
-  line-height: 1.6;
-}
-
 /* Skills Grid */
 .skills-grid {
   display: grid;
@@ -319,7 +248,142 @@ nav a:hover::after, nav a.active::after {
   line-height: 1.5;
 }
 
-/* Conquistas */
+/* Skills Carousel Infinito */
+.skills-infinite-section {
+  margin: 80px 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 60px 0;
+  position: relative;
+}
+
+.skills-infinite-section::before,
+.skills-infinite-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.skills-infinite-section::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(248,249,250,1) 0%, rgba(248,249,250,0) 100%);
+}
+
+.skills-infinite-section::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(248,249,250,1) 0%, rgba(248,249,250,0) 100%);
+}
+
+.skills-infinite-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c2c2c;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.skills-infinite-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #2c2c2c, #666);
+  border-radius: 2px;
+}
+
+.skills-track {
+  display: flex;
+  width: calc(300px * 14); /* 7 cards * 2 (duplicados) * 300px */
+  animation: scrollInfinite 40s linear infinite;
+  gap: 30px;
+}
+
+.skills-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollInfinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-300px * 7 - 30px * 7)); /* Largura de 7 cards + gaps */
+  }
+}
+
+.skill-card {
+  min-width: 300px;
+  height: 200px;
+  background: white;
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #2c2c2c, transparent);
+  transition: left 0.6s ease;
+}
+
+.skill-card:hover::before {
+  left: 100%;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.skill-card-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  filter: drop-shadow(2px 2px 8px rgba(0,0,0,0.1));
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover .skill-card-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.skill-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2c2c2c;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.skill-card-description {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* Conquistas e Badges */
 .achievements-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -365,6 +429,115 @@ nav a:hover::after, nav a.active::after {
   color: #666;
   font-size: 0.9rem;
   line-height: 1.5;
+}
+
+/* Badges Section */
+.badges-section {
+  margin: 50px 0;
+  padding: 40px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.badges-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #2c2c2c;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.badges-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #2c2c2c, #666);
+  border-radius: 2px;
+}
+
+.badges-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 30px 0;
+}
+
+.badge-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #007acc, transparent);
+  transition: left 0.6s ease;
+}
+
+.badge-wrapper:hover::before {
+  left: 100%;
+}
+
+.badge-wrapper:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.badge-description {
+  margin-top: 15px;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Responsividade para badges */
+@media (max-width: 768px) {
+  .badges-container {
+    gap: 20px;
+  }
+  
+  .badge-wrapper {
+    padding: 15px;
+  }
+  
+  .badges-section {
+    padding: 30px 20px;
+  }
+  
+  .badges-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .badges-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .badge-wrapper {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
 }
 
 /* Call to Actions */
@@ -498,6 +671,30 @@ nav a:hover::after, nav a.active::after {
     flex-direction: column;
     align-items: center;
   }
+
+  .skills-track {
+    width: calc(280px * 14);
+    gap: 25px;
+  }
+  
+  @keyframes scrollInfinite {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-280px * 7 - 25px * 7));
+    }
+  }
+  
+  .skill-card {
+    min-width: 280px;
+    height: 180px;
+    padding: 25px 20px;
+  }
+  
+  .skills-infinite-title {
+    font-size: 2.2rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -513,24 +710,101 @@ nav a:hover::after, nav a.active::after {
     font-size: 2.2rem;
   }
 
-  .timeline-item {
-    padding-left: 60px;
-  }
-
-  .timeline::before {
-    left: 20px;
-  }
-
-  .timeline-marker {
-    left: 8px;
-  }
-
   .skills-grid {
     grid-template-columns: 1fr;
   }
 
   .bio-section {
     padding: 30px 20px;
+  }
+
+  .skills-infinite-section {
+    padding: 40px 0;
+  }
+  
+  .skills-track {
+    width: calc(260px * 14);
+    gap: 20px;
+    animation-duration: 35s;
+  }
+  
+  @keyframes scrollInfinite {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-260px * 7 - 20px * 7));
+    }
+  }
+  
+  .skill-card {
+    min-width: 260px;
+    height: 160px;
+    padding: 20px 15px;
+  }
+  
+  .skill-card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  .skill-card-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  
+  .skill-card-description {
+    font-size: 0.85rem;
+  }
+  
+  .skills-infinite-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+  
+  .skills-infinite-section::before,
+  .skills-infinite-section::after {
+    width: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-track {
+    width: calc(240px * 14);
+    gap: 15px;
+    animation-duration: 30s;
+  }
+  
+  @keyframes scrollInfinite {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-240px * 7 - 15px * 7));
+    }
+  }
+  
+  .skill-card {
+    min-width: 240px;
+    height: 150px;
+    padding: 15px 12px;
+  }
+  
+  .skill-card-icon {
+    font-size: 2.2rem;
+  }
+  
+  .skill-card-title {
+    font-size: 1rem;
+  }
+  
+  .skill-card-description {
+    font-size: 0.8rem;
+  }
+  
+  .skills-infinite-section::before,
+  .skills-infinite-section::after {
+    width: 30px;
   }
 }
 
@@ -586,78 +860,107 @@ nav a:hover::after, nav a.active::after {
 
         <!-- Formação Acadêmica -->
         <section class="bio-section">
-            <section class="bio-section">
             <h2 class="section-title">Formação Acadêmica</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-date">2021 - 2024</div>
-                    <div class="timeline-title">Tecnólogo em Informática</div>
-                    <div class="timeline-company">[Nome da Instituição]</div>
-                    <div class="timeline-description">
-                        Formação sólida em fundamentos de tecnologia da informação, incluindo sistemas operacionais, redes, hardware, programação e suporte técnico. Desenvolvimento de projetos práticos e habilidades de resolução de problemas.
-                    </div>
-                </div>
+            <div class="section-content">
+              <p><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)</strong></p>
+              <p>Formação em desenvolvimento de sistemas, com foco em programação, banco de dados, engenharia de software e soluções web. Experiência em criação de projetos práticos utilizando linguagens modernas e frameworks, como Python, Django e ferramentas de front-end.</p>
             </div>
-        </section>
+            
+            <div class="section-content">
+              <p><strong>Técnico em Informática</strong></p>
+              <p>Formação voltada para fundamentos de TI, incluindo montagem e manutenção de computadores, redes, sistemas operacionais e suporte técnico. Desenvolvimento de competências práticas em configuração de hardware e resolução de problemas de infraestrutura.</p>
+            </div>
+            
         </section>
 
         <!-- Habilidades e Tecnologias -->
-        <section class="bio-section">
-            <h2 class="section-title">Habilidades Técnicas</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h4><span class="skill-icon">🖥️</span> Suporte & Manutenção</h4>
-                    <div class="skill-item">
-                        <strong>🖥️</strong>
-                        <div class="skill-description">
-                            <strong>Suporte Técnico:</strong> Capacidade de identificar e resolver problemas relacionados a hardware e software, com foco no usuário e clareza na comunicação.
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <strong>🧩</strong>
-                        <div class="skill-description">
-                            <strong>Hardware:</strong> Montagem, desmontagem, substituição de peças e diagnósticos de falhas em computadores.
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <strong>🛠️</strong>
-                        <div class="skill-description">
-                            <strong>Troubleshooting:</strong> Raciocínio lógico e pesquisa proativa para resolução de problemas técnicos.
-                        </div>
-                    </div>
+        <section class="skills-infinite-section">
+            <h2 class="skills-infinite-title">Habilidades Técnicas</h2>
+            <div class="skills-track">
+                <!-- Cards originais -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">🖥️</div>
+                    <h3 class="skill-card-title">Suporte Técnico</h3>
+                    <p class="skill-card-description">Resolução de problemas de hardware e software com foco no usuário</p>
                 </div>
-
-                <div class="skill-category">
-                    <h4><span class="skill-icon">💻</span> Sistemas & Redes</h4>
-                    <div class="skill-item">
-                        <strong>💻</strong>
-                        <div class="skill-description">
-                            <strong>Sistemas Operacionais:</strong> Familiaridade com ambientes Windows, Linux e macOS, incluindo instalação, configuração e manutenção básica.
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <strong>🌐</strong>
-                        <div class="skill-description">
-                            <strong>Redes:</strong> Noções de configuração de roteadores, switches e conceitos de rede local.
-                        </div>
-                    </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🧩</div>
+                    <h3 class="skill-card-title">Hardware</h3>
+                    <p class="skill-card-description">Montagem e diagnóstico de computadores e componentes</p>
                 </div>
-
-                <div class="skill-category">
-                    <h4><span class="skill-icon">💡</span> Desenvolvimento & Comunicação</h4>
-                    <div class="skill-item">
-                        <strong>💡</strong>
-                        <div class="skill-description">
-                            <strong>Programação:</strong> Conhecimentos introdutórios em linguagens como Python e Java, com interesse em desenvolvimento de soluções simples e scripts automatizados.
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <strong>🗣️</strong>
-                        <div class="skill-description">
-                            <strong>Comunicação:</strong> Clareza ao transmitir ideias e explicações técnicas para públicos diversos, com foco em acessibilidade da informação.
-                        </div>
-                    </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🛠️</div>
+                    <h3 class="skill-card-title">Troubleshooting</h3>
+                    <p class="skill-card-description">Raciocínio lógico e pesquisa para solucionar falhas técnicas</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">💻</div>
+                    <h3 class="skill-card-title">Sistemas Operacionais</h3>
+                    <p class="skill-card-description">Experiência com Windows, Linux e macOS</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🌐</div>
+                    <h3 class="skill-card-title">Redes</h3>
+                    <p class="skill-card-description">Configuração básica de roteadores e switches</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">💡</div>
+                    <h3 class="skill-card-title">Programação</h3>
+                    <p class="skill-card-description">Desenvolvimento em Python e Java</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🗣️</div>
+                    <h3 class="skill-card-title">Comunicação</h3>
+                    <p class="skill-card-description">Clareza ao transmitir ideias técnicas</p>
+                </div>
+                
+                <!-- Cards duplicados para loop infinito -->
+                <div class="skill-card">
+                    <div class="skill-card-icon">🖥️</div>
+                    <h3 class="skill-card-title">Suporte Técnico</h3>
+                    <p class="skill-card-description">Resolução de problemas de hardware e software com foco no usuário</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🧩</div>
+                    <h3 class="skill-card-title">Hardware</h3>
+                    <p class="skill-card-description">Montagem e diagnóstico de computadores e componentes</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🛠️</div>
+                    <h3 class="skill-card-title">Troubleshooting</h3>
+                    <p class="skill-card-description">Raciocínio lógico e pesquisa para solucionar falhas técnicas</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">💻</div>
+                    <h3 class="skill-card-title">Sistemas Operacionais</h3>
+                    <p class="skill-card-description">Experiência com Windows, Linux e macOS</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🌐</div>
+                    <h3 class="skill-card-title">Redes</h3>
+                    <p class="skill-card-description">Configuração básica de roteadores e switches</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">💡</div>
+                    <h3 class="skill-card-title">Programação</h3>
+                    <p class="skill-card-description">Desenvolvimento em Python e Java</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-icon">🗣️</div>
+                    <h3 class="skill-card-title">Comunicação</h3>
+                    <p class="skill-card-description">Clareza ao transmitir ideias técnicas</p>
                 </div>
             </div>
         </section>
@@ -677,41 +980,61 @@ nav a:hover::after, nav a.active::after {
         <!-- Conquistas e Certificações -->
         <section class="bio-section">
             <h2 class="section-title">Certificações & Conquistas</h2>
+            
+            <!-- Badges do Credly -->
+            <div class="badges-section">
+                <h3 class="badges-title">Certificações Digitais</h3>
+                <div class="badges-container">
+                    <div class="badge-wrapper">
+                        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="3a21cc25-b9ca-4d2a-b3a8-52cc5a30b48e" data-share-badge-host="https://www.credly.com"></div>
+                        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="bed3bdb2-5ada-421a-8979-17b334796d58" data-share-badge-host="https://www.credly.com"></div>
+                        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="af7ed09f-1213-4304-9904-0b53239415fa" data-share-badge-host="https://www.credly.com"></div>
+                        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="4e2cb0d7-8332-49be-a321-893a2138d831" data-share-badge-host="https://www.credly.com"></div>
+                        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="d7ceab96-1053-4d39-be35-958c9a9763b7" data-share-badge-host="https://www.credly.com"></div>
+                        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="9b3eaf1d-d698-4bb5-9be0-fd560380fa95" data-share-badge-host="https://www.credly.com"></div>
+                        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="8e68c15c-51c1-4add-9846-b58ec3260d14" data-share-badge-host="https://www.credly.com"></div>
+                        <div class="badge-description">
+                            Certificação obtida através de curso ou avaliação técnica, demonstrando competência na área.
+                        </div>
+                    </div>                   
+                    
+                    
+                   
+                </div>
+            </div>
+            
+            <!-- Outras conquistas -->
             <div class="achievements-grid">
                 <div class="achievement-item">
                     <div class="achievement-icon">🎓</div>
-                    <div class="achievement-title">Formação em TI</div>
-                    <div class="achievement-description">Tecnólogo em Informática com conhecimentos sólidos em infraestrutura e suporte</div>
+                    <div class="achievement-title">Formação Acadêmica</div>
+                    <div class="achievement-description">Tecnólogo em Análise e Desenvolvimento de Sistemas com sólida base em programação e infraestrutura</div>
                 </div>
 
                 <div class="achievement-item">
                     <div class="achievement-icon">🔧</div>
                     <div class="achievement-title">Experiência Prática</div>
-                    <div class="achievement-description">Projetos acadêmicos e pessoais em manutenção de hardware e configuração de sistemas</div>
+                    <div class="achievement-description">Projetos acadêmicos e pessoais em desenvolvimento web, manutenção de sistemas e configuração de infraestrutura</div>
                 </div>
 
                 <div class="achievement-item">
                     <div class="achievement-icon">📚</div>
-                    <div class="achievement-title">Autodidata</div>
-                    <div class="achievement-description">Constante busca por conhecimento através de cursos online e documentação técnica</div>
+                    <div class="achievement-title">Aprendizado Contínuo</div>
+                    <div class="achievement-description">Constante busca por conhecimento através de cursos online, certificações e acompanhamento de tecnologias emergentes</div>
                 </div>
             </div>
         </section>
 
         <!-- Redes Sociais -->
-        <div class="bio-social">
-            <a href="#" target="_blank" title="LinkedIn">📋</a>
-            <a href="#" target="_blank" title="GitHub">💻</a>
-            <a href="#" target="_blank" title="Email">📧</a>
-        </div>
+        
 
         <!-- Call to Action -->
         <section class="cta-section">
             <h2 class="cta-title">Vamos Conversar?</h2>
             <p class="cta-text">Estou em busca de oportunidades para crescer profissionalmente e contribuir com equipes comprometidas. Se você tem uma vaga de estágio ou posição júnior, ficarei feliz em conversar!</p>
             <div class="cta-buttons">
-                <a href="#contato" class="btn-primary">Entre em Contato</a>
-                <a href="#" class="btn-secondary">Download CV</a>
+                <a href="{% url 'contato' %}" class="btn-primary">Entre em Contato</a>
+                <a href="https://drive.google.com/uc?export=download&id=1UYD8KzHty08TAmYeMHtAFdRAc9gAMo19" class="btn-secondary" target="_blank" rel="noopener noreferrer">Download CV</a>
             </div>
         </section>
     </div>
@@ -820,5 +1143,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 </script>
+<script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
 </body>
 </html>
